@@ -1,0 +1,9 @@
+/* Dynamic symbols of libgame.so: only the entry point of runtime/game_abi.h.
+ * The 29 000 recompiled functions and the game's own copy of libc++ stay
+ * local (smaller dynamic symbol table, faster dlopen, no clashes). */
+{
+  global:
+    nwii_game_api_v1;
+  local:
+    *;
+};

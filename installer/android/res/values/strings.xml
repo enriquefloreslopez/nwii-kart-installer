@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App name: placeholder, change it here only. -->
+    <string name="app_name">nWii Kart Installer</string>
+    <string name="subtitle">Instala el juego desde tu propio disco. Todo ocurre en esta tablet.</string>
+
+    <string name="step1">1. Copia tu imagen del disco en esta carpeta</string>
+    <string name="step1_hint">Formatos: .rvz (Dolphin), o .iso junto con tu keys.bin (BootMii). Cópiala por USB desde el PC. Si no ves la carpeta, usa «Abrir carpeta».</string>
+    <string name="scan">Buscar</string>
+    <string name="pick_folder">Abrir carpeta</string>
+    <string name="picked_folder">Carpeta elegida:</string>
+    <string name="step2">2. Archivos encontrados</string>
+    <string name="summary">%1$d válida(s) de %2$d imagen(es)</string>
+    <string name="nothing_found">No hay ninguna imagen en la carpeta. Copia el archivo y pulsa Buscar.</string>
+    <string name="folder_error">No se pudo leer la carpeta:</string>
+    <string name="keys_found">keys.bin (para .iso)</string>
+    <string name="checking">Comprobando…</string>
+    <string name="unsupported_format">✗ Formato no compatible: conviértelo a .rvz con Dolphin</string>
+    <string name="need_keys">✗ Falta keys.bin en la carpeta (necesario para .iso)</string>
+    <string name="bad_image">✗ No es una imagen de disco válida</string>
+    <string name="wrong_game">✗ Otro juego (%1$s). Se necesita Mario Kart Wii de EE. UU. (RMCE01)</string>
+    <string name="wrong_revision">✗ Revisión del disco distinta: se necesita RMCE01 rev. 0</string>
+    <string name="valid">✓ Válido: Mario Kart Wii (RMCE01)</string>
+    <string name="space">Espacio libre: %1$s · se necesitan unos %2$s</string>
+
+    <string name="install">Instalar</string>
+    <string name="install_hint">Tarda unas 2,5 horas con esta pantalla abierta (se mantiene encendida). Deja la tablet cargando. Al terminar se borra la imagen y arranca el juego.</string>
+
+    <string name="step_of">Paso %1$d de %2$d: %3$s</string>
+    <string name="step_prepare">Preparando herramientas</string>
+    <string name="step_extract">Extrayendo el disco</string>
+    <string name="step_translate">Traduciendo el código del juego</string>
+    <string name="step_texpack">Mejorando texturas</string>
+    <string name="step_compile">Compilando (la parte larga)</string>
+    <string name="step_verify">Verificando</string>
+    <string name="step_cleanup">Limpiando</string>
+    <string name="compile_detail">%1$d de %2$d archivos · %3$s%4$s</string>
+    <string name="elapsed">Tiempo: %1$s</string>
+    <string name="progress_hint">Deja esta pantalla abierta: fuera de la app o con la pantalla apagada sigue, pero unas 4 veces más lento. Si se corta, continúa donde quedó.</string>
+    <string name="failed">Error:</string>
+    <string name="interrupted">La instalación se detuvo. Continúa donde quedó.</string>
+    <string name="resume">Continuar</string>
+    <string name="retry">Reintentar</string>
+    <string name="pause">Pausar</string>
+    <string name="change_image">Cambiar imagen</string>
+
+    <string name="notif_channel">Instalación</string>
+    <string name="notif_running">Instalando el juego</string>
+    <string name="notif_done">Juego instalado. Toca para jugar.</string>
+    <string name="notif_error">La instalación se detuvo. Toca para ver.</string>
+    <string name="about">Acerca de</string>
+    <string name="about_title">Acerca de</string>
+    <string name="about_version">Versión %1$s</string>
+    <string name="about_disclaimer">No incluye contenido del juego; necesitas tu propia copia original. No afiliado a Nintendo.</string>
+    <string name="about_credit">Basado en NWiiRecomp. Copyright (c) 2026 Volodymyr Vovchok (BlackLine Interactive). Uso no comercial.</string>
+    <string name="about_license_title">--- LICENCIA ---</string>
+    <string name="about_third_party_title">--- COMPONENTES DE TERCEROS ---</string>
+</resources>

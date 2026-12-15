@@ -1,0 +1,122 @@
+# Recipe: Mario Kart Wii (USA) rev. 0, RMCE01.
+#
+# Everything the tool chain needs to rebuild this game from the user's own
+# disc, and nothing taken from the disc: addresses, names chosen by this
+# project, and SHA-256 digests (of the user's files and of the instruction
+# windows the passes look for). Used by
+#   nwiirecomp      recipes/rmce01.toml <extracted game dir> <export dir>
+#   nwiipostprocess <export dir> --recipe recipes/rmce01.toml
+# or in process by nwii_recompile() / nwii_postprocess().
+# Relative paths are taken from the working directory if they exist there,
+# else from this file's directory.
+project_name = "MarioKartWiiRMCE01"
+input_game_dir = "game"
+output_dir = "export-rmce01-rel"
+runtime_source_dir = "nWiiRuntime"
+# Dolphin's SDK signature database (GPLv2, fetched by the top-level CMake):
+# gives the SDK functions their names (PSMTXConcat_80199CC4, ...).
+sdk_sigdb = ""  # optional Dolphin totaldb.dsy (GPL): only renames functions
+split_output = true
+instructions_per_file = 20000
+# Start addresses of the functions of StaticR.rel once relocated (names are
+# generated: rmce01_rel_<address>).
+symbols_csv = "rmce01-rel-functions.csv"
+
+# The game files this recipe was made for (SHA-256 of the extracted files).
+[verify]
+"sys/main.dol" = "d2beec1b1645fcd134efe9e7e63774b546667764ed8d431029daccd725995694"
+"files/rel/StaticR.rel" = "1168107f8fdef27a356df76036db55afe4fbf7752606dbac991726701133a617"
+
+[[rel_aot]]
+path = "files/rel/StaticR.rel"
+module_base = 0x8050C080
+bss_base = 0x809B9040
+
+[hle_hooks]
+"801BF524" = "WPADInit"
+"80197A0C" = "KPADInit"
+"801972E0" = "KPADRead"
+"801AF3AC" = "PADRead"
+"801C08F0" = "WPADProbe"
+# Native WiiConnect24: the library opens and closes without touching NAND.
+"801DCC5C" = "NWC24OpenLibNative"
+"801DCE48" = "NWC24CloseLibNative"
+"80671850" = "NativeReturnZero"
+# Eager FPU ownership switch on every thread switch (no FP-unavailable trap).
+"801A1DD0" = "OSSetCurrentContextNative"
+# Native THP video frame decoder (menu videos), see native_thp.cpp.
+"801B3B0C" = "THPVideoDecodeNative"
+# Native memcpy/__fill_mem and no-op data-cache range helpers, see native_mem.cpp.
+"80005F34" = "MemcpyNative"
+"80005F84" = "FillMemNative"
+"801A158C" = "DCRangeNative"
+"801A1560" = "DCRangeNative"
+"801A15BC" = "DCRangeNative"
+"801A15EC" = "DCRangeNative"
+"801A1618" = "DCRangeNative"
+# Native GX/OS setters, by address (no longer needs the Dolphin signature DB).
+"80171FE8" = "GXSetAlphaCompare"
+"80172784" = "GXSetZMode"
+"801728BC" = "GXSetDstAlpha"
+"8017306C" = "GXLoadPosMtxImm"
+"801730E8" = "GXLoadNrmMtxImm"
+"80173390" = "GXSetScissor"
+"801A0EA0" = "OSFreeToHeap"
+"801A0F28" = "OSInitAlloc"
+"801A0F98" = "OSCreateHeap"
+
+# Post-export passes (tools/postprocess.py, nwiipostprocess). These settings
+# reproduce export-rmce01-rel (was GPR_LOCALS_FILES=cr,fpr,ps1 in the env).
+[postprocess]
+# Register files kept in C++ locals in non-leaf functions too (gpr and ctr
+# always are). GPR_LOCALS_ALL of gpr_locals.py:
+gpr_locals_files = ["cr", "fpr", "ps1"]
+gpr_locals_all = false
+# Line ends of the rewritten files: "native" (as Python's write_text), "lf", "crlf".
+newline = "native"
+# _savefpr_14/_restfpr_14/_savegpr_14/_restgpr_14 in main.dol: inlined.
+reg_helpers = [
+    { base = 0x80020974, kind = "fpr", op = "save" },
+    { base = 0x800209C0, kind = "fpr", op = "rest" },
+    { base = 0x80020A0C, kind = "gpr", op = "save" },
+    { base = 0x80020A58, kind = "gpr", op = "rest" },
+]
+# Calls into this range keep the full register reload (helpers above).
+no_abi = [0x80020990, 0x80020AA4]
+
+# Instruction windows, as SHA-256 of `length` big-endian words with the
+# `wildcards` positions (game-specific addresses) set to zero.
+# EGG::Display::beginFrame wait loop; word 4 must be a `bl`.
+frame_pacing = { length = 9, wildcards = [4], sha256 = "8842d27b0cc07f0e4e86a1294a457487776de2394e078446d9ef89237245d0c7" }
+
+# SDK routines run natively (nWiiRuntime/src/hle/native_mtx.cpp, native_axfx.cpp):
+# matched at function entry, tried in this order.
+[[postprocess.native_math]]
+native = "nw_native_PSMTXConcat"
+length = 14
+wildcards = [4, 7]
+sha256 = "6d1439a7f57cf834f8c89036ee3a749208738dc728d622459e16ecdbdbad5ced"
+
+[[postprocess.native_math]]
+native = "nw_native_PSMTXCopy"
+length = 13
+wildcards = []
+sha256 = "16a1071dcfbc5fc2775a7b929ee6903ac5ab4d946af9119d57f5c8b823f41df1"
+
+[[postprocess.native_math]]
+native = "nw_native_PSMTXMultVec"
+length = 11
+wildcards = []
+sha256 = "4765bd595288f1ac42c77f118154f934bc1ffb61bbcf17cc011db429bd9c7dfb"
+
+[[postprocess.native_math]]
+native = "nw_native_PSMTXIdentity"
+length = 11
+wildcards = [0, 1]
+sha256 = "daf477ec23981e1b069cd5af744a4886c2f0951a5bd9ed7e970af97595a48e7a"
+
+[[postprocess.native_math]]
+native = "nw_native_AXFXReverbProcess"
+length = 14
+wildcards = [4]
+sha256 = "e157dc4b9590f56496592f021ffe55f4ad59cbeb8c950997f2db3f0f0ec8e8b2"

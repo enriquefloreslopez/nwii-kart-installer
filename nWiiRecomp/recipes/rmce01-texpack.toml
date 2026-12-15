@@ -1,0 +1,29 @@
+# Texture pack recipe for nwii_build_texpack() (RMCE01). Only settings: the
+# pack itself is generated on the device from the user's own disc.
+[texpack]
+ui = true            # Scene/UI textures (tools/texpack/upscale.py rules)
+race = true          # Race/ 3D textures 2x with mips (local/texwork/upscale3d.py rules)
+xbox = true          # Xbox Series controller sprites instead of the GameCube controller
+ui_root = "Scene/UI"
+race_root = "Race"
+race_only = '^Race/(Common\.szs|Course/|Kart/)'   # archives the race pass reads (regex)
+race_scale = 2
+race_max_side = 1024
+race_sharpen = 0.35
+race_mip_sharpen = 0.3
+race_detail = 0.3
+
+# Controller picture: "procedural" (drawn in code: generic gamepad, no logo;
+# the only mode for public builds) or "photo" (private builds: gccon_body.png
+# and gccon_light.png from xbox_assets, relative to this file; not shippable).
+xbox_art = "procedural"
+# xbox_assets = "../../tools/texpack/xbox"
+# RT/LB/RB labels and ABXY letters use the embedded Roboto Bold (Apache-2.0).
+xbox_archives = ["Scene/UI/Race.szs", "Scene/UI/Title.szs"]
+
+[texpack.xbox_map]
+"tt_gccon_body.tpl" = "art:body"
+"tt_gccon_light.tpl" = "art:glow"
+"fm_gc_con_new_a.tpl" = "icon:RT"
+"fm_gc_con_new_l.tpl" = "icon:LB"
+"fm_gc_con_new_r.tpl" = "icon:RB"

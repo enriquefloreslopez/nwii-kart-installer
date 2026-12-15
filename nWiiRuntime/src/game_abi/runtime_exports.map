@@ -1,0 +1,57 @@
+/* Dynamic symbols of libnwiiruntime.so (NWII_SPLIT_GAME): the runtime half of
+ * the ABI in runtime/game_abi.h. Everything else, including the statically
+ * linked libc++, stays local, so libgame.so and the runtime each keep their
+ * own C++ library and only these names cross the boundary.
+ * libgame.so is linked with -Wl,--no-undefined against this list: a name the
+ * generated code needs and this list lacks fails the game's link. */
+{
+  global:
+    /* SDLActivity's entry point. */
+    SDL_main;
+    /* runtime/game_abi.h */
+    nwii_runtime_abi_version;
+    nwii_game;
+    /* HLE functions the recompiler binds by name (hle_hooks and the natives
+     * the post-processing passes call). */
+    DCRangeNative;
+    FillMemNative;
+    GXLoadNrmMtxImm;
+    GXLoadPosMtxImm;
+    GXSetAlphaCompare;
+    GXSetDstAlpha;
+    GXSetScissor;
+    GXSetZMode;
+    IOS_IoctlvAsync;
+    IOS_Open;
+    KPADInit;
+    KPADRead;
+    MemcpyNative;
+    NWC24CloseLibNative;
+    NWC24OpenLibNative;
+    NativeReturnZero;
+    OSCreateHeap;
+    OSFreeToHeap;
+    OSInitAlloc;
+    OSSetCurrentContextNative;
+    PADRead;
+    THPVideoDecodeNative;
+    WPADInit;
+    WPADProbe;
+    nw_native_AXFXReverbProcess;
+    nw_native_PSMTXConcat;
+    nw_native_PSMTXCopy;
+    nw_native_PSMTXIdentity;
+    nw_native_PSMTXMultVec;
+    *Native;
+    nw_native_*;
+    /* Globals and helpers of the generated code's tail calls / frame pacing. */
+    nw_tail_depth;
+    nw_skip_frame_wait;
+    /* CPUContext helpers, MMIO, GX write-gather pipe, callbacks, interpreter
+     * fallback, Config (cpu_context.h, config.h). */
+    extern "C++" {
+      nwii::runtime::*;
+    };
+  local:
+    *;
+};

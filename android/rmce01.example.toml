@@ -1,0 +1,39 @@
+# RMCE01, USA, revision 0. Relative paths are resolved from the working directory.
+project_name = "MarioKartWiiRMCE01"
+input_game_dir = "local/extracted"
+output_dir = "export-rmce01-rel"
+runtime_source_dir = "nWiiRuntime"
+sdk_sigdb = "third_party/dolphin-sigdb/totaldb.dsy"
+split_output = true
+
+# Use the private function boundaries for the relocated REL when available.
+# symbols_csv = "local/rmce01-rel-runtime-symbols.csv"
+
+[[rel_aot]]
+path = "files/rel/StaticR.rel"
+module_base = 0x8050C080
+bss_base = 0x809B9040
+
+[hle_hooks]
+"801BF524" = "WPADInit"
+"80197A0C" = "KPADInit"
+"801972E0" = "KPADRead"
+"801AF3AC" = "PADRead"
+"801C08F0" = "WPADProbe"
+# Native WiiConnect24: the library and the game's channel file report success
+# without NAND or IOS (src/hle/native_wc24.cpp).
+"801DCC5C" = "NWC24OpenLibNative"
+"801DCE48" = "NWC24CloseLibNative"
+"80671850" = "NativeReturnZero"
+# Eager FPU ownership switch on every thread switch (no FP-unavailable trap).
+"801A1DD0" = "OSSetCurrentContextNative"
+# Native THP video frame decoder (menu videos), see native_thp.cpp.
+"801B3B0C" = "THPVideoDecodeNative"
+# Native memcpy/__fill_mem and no-op data-cache range helpers, see native_mem.cpp.
+"80005F34" = "MemcpyNative"
+"80005F84" = "FillMemNative"
+"801A158C" = "DCRangeNative"
+"801A1560" = "DCRangeNative"
+"801A15BC" = "DCRangeNative"
+"801A15EC" = "DCRangeNative"
+"801A1618" = "DCRangeNative"
